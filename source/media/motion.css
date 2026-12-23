@@ -1,0 +1,13 @@
+.run{stroke-dasharray:6 110;animation:run 4s linear infinite}@keyframes run{from{stroke-dashoffset:8}to{stroke-dashoffset:-102}}
+.bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.flow{animation:flow 3s linear infinite}@keyframes flow{to{transform:translateX(-40px)}}
+.ring{animation:ring 3s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ring{from{transform:scale(.25);opacity:1}to{transform:scale(1);opacity:0}}
+.blink{animation:blink 1.6s steps(2,jump-none) infinite}@keyframes blink{50%{opacity:.25}}
+.puff{animation:puff 3s ease-out infinite}@keyframes puff{from{transform:translateY(0);opacity:.9}to{transform:translateY(-26px);opacity:0}}
+.drop{animation:drop 1.8s ease-in infinite}@keyframes drop{from{transform:translateY(0);opacity:1}to{transform:translateY(24px);opacity:0}}
+.pop{animation:pop 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pop{0%,90%,100%{transform:scale(1)}94%{transform:scale(.55)}}
+.sway{animation:sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.tide{animation:tide 6s ease-in-out infinite}@keyframes tide{0%,100%{transform:translateY(16px)}50%{transform:translateY(-12px)}}
+.beam{animation:beam 5s ease-in-out infinite}@keyframes beam{0%,55%{transform:translateX(-140px)}100%{transform:translateX(900px)}}
+.turn{animation:turn 14s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.run{stroke:none}}

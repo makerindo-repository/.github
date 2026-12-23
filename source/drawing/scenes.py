@@ -1,8 +1,4 @@
-from kit import (
-    AMBER,
-    CORAL,
-    GREEN,
-    VIOLET,
+from drawing.canvas import (
     box,
     circle,
     group,
@@ -13,6 +9,7 @@ from kit import (
     signal,
     waves,
 )
+from drawing.config import AMBER, CORAL, GREEN, VIOLET
 
 RADIUS = 86
 DEPTH = 24

@@ -1,64 +1,12 @@
-import base64
-import json
 import math
 import re
 from html import escape
-from pathlib import Path
 
-SOURCE = Path(__file__).resolve().parent
-ROOT = SOURCE.parent
-COMPANY = json.loads((SOURCE / "company.json").read_text())
-LIVE = json.loads((SOURCE / "live.json").read_text())
-FONT = base64.b64encode((SOURCE / "font.woff2").read_bytes()).decode()
-GREEN, AMBER, CORAL, VIOLET = "#2fbf8f", "#ffb547", "#ff6b5e", "#8b5cf6"
-THEMES = {
-    "light": dict(
-        ink="#12293a",
-        muted="#4f6676",
-        title="#0f4a70",
-        blue="#2087ca",
-        deep="#114e78",
-        sky="#8fd3f8",
-        panel="#eaf5fc",
-        panel2="#d5ebf9",
-        card="#f3f9fd",
-        line="#c9deeb",
-        top="#ffffff",
-        left="#b9dbef",
-        right="#9cc9e4",
-    ),
-    "dark": dict(
-        ink="#e6eff6",
-        muted="#9db2c1",
-        title="#a5dafa",
-        blue="#2f9be2",
-        deep="#1b6ba3",
-        sky="#6fc3f3",
-        panel="#0b2236",
-        panel2="#0f3350",
-        card="#10202e",
-        line="#27435a",
-        top="#1d4a6b",
-        left="#12344e",
-        right="#0c273c",
-    ),
-}
-MOTION = """
-.run{stroke-dasharray:6 110;animation:run 4s linear infinite}@keyframes run{from{stroke-dashoffset:8}to{stroke-dashoffset:-102}}
-.bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
-.flow{animation:flow 3s linear infinite}@keyframes flow{to{transform:translateX(-40px)}}
-.ring{animation:ring 3s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ring{from{transform:scale(.25);opacity:1}to{transform:scale(1);opacity:0}}
-.blink{animation:blink 1.6s steps(2,jump-none) infinite}@keyframes blink{50%{opacity:.25}}
-.puff{animation:puff 3s ease-out infinite}@keyframes puff{from{transform:translateY(0);opacity:.9}to{transform:translateY(-26px);opacity:0}}
-.drop{animation:drop 1.8s ease-in infinite}@keyframes drop{from{transform:translateY(0);opacity:1}to{transform:translateY(24px);opacity:0}}
-.pop{animation:pop 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pop{0%,90%,100%{transform:scale(1)}94%{transform:scale(.55)}}
-.sway{animation:sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-.tide{animation:tide 6s ease-in-out infinite}@keyframes tide{0%,100%{transform:translateY(16px)}50%{transform:translateY(-12px)}}
-.beam{animation:beam 5s ease-in-out infinite}@keyframes beam{0%,55%{transform:translateX(-140px)}100%{transform:translateX(900px)}}
-.grow{animation:grow 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes grow{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.93)}}
-.turn{animation:turn 14s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes turn{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.run{stroke:none}}
-"""
+from drawing.config import (
+    FONT,
+    MEDIA,
+    MOTION,
+)
 
 
 def text(x, y, content, size, color, weight=400, anchor="start"):
@@ -158,7 +106,7 @@ def waves(width, height, crest=5):
 
 
 def icon(name, x, y, size, color):
-    shape = re.search(r'<path d="([^"]+)"', (SOURCE / "icons" / f"{name}.svg").read_text()).group(1)
+    shape = re.search(r'<path d="([^"]+)"', (MEDIA / "icons" / f"{name}.svg").read_text()).group(1)
     return f'<path transform="translate({x:g} {y:g}) scale({size / 24:g})" fill="{color}" d="{shape}"/>'
 
 
@@ -185,7 +133,7 @@ def render(width, height, body, label):
     )
     used = "".join(
         line
-        for line in MOTION.strip().splitlines(True)
+        for line in MOTION.splitlines(True)
         if line[0] == "@" or f'class="{line[1 : line.index("{")]}"' in body
     )
     return (

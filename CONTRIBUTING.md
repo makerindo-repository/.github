@@ -47,7 +47,7 @@ Please [sign your commits](https://docs.github.com/en/authentication/managing-co
 
 ## Organization profile
 
-The profile page is generated from data in the [`.github`](https://github.com/makerindo-repository/.github) repository. To change it, edit `source/company.json` and run `./update.sh`. The script requires Python 3, ImageMagick, and an authenticated GitHub CLI. Do not edit `README.md` or `assets/` by hand, because the script overwrites both.
+The profile page is generated from data in the [`.github`](https://github.com/makerindo-repository/.github) repository. To change it, edit `source/data/company.json` and run `./update.sh`. The script requires Python 3, ImageMagick, and an authenticated GitHub CLI. Do not edit `README.md` or `assets/` by hand, because the script overwrites both.
 
 Client logos in that repository belong to their respective owners and are not covered by its MIT License.
 

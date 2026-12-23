@@ -10,8 +10,8 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urljoin
 from urllib.request import Request, urlopen
 
-SOURCE = Path(__file__).resolve().parent
-COMPANY = json.loads((SOURCE / "company.json").read_text())
+from drawing.config import COMPANY, DATA, MEDIA
+
 ICONS = "https://cdn.jsdelivr.net/npm/simple-icons@13/icons/{}.svg"
 
 
@@ -92,7 +92,7 @@ def save_logos(page):
     links = sorted(set(re.findall(r'[^"\']*/client/logo/[^"\']+', page)))
     if not links:
         raise RuntimeError("The website lists no client logos")
-    folder = SOURCE / "clients"
+    folder = MEDIA / "clients"
     folder.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as temporary:
 
@@ -136,7 +136,7 @@ def save_icons():
         | {"whatsapp"}
     )
     for name in wanted:
-        target = SOURCE / "icons" / f"{name}.svg"
+        target = MEDIA / "icons" / f"{name}.svg"
         if not target.exists():
             target.write_bytes(download(ICONS.format(name)))
 
@@ -159,7 +159,8 @@ def main():
     }
     save_logos(page)
     save_icons()
-    (SOURCE / "live.json").write_text(json.dumps(live, indent=2) + "\n")
+    (DATA / "live.json").write_text(json.dumps(live, indent=2) + "\n")
 
 
-main()
+if __name__ == "__main__":
+    main()

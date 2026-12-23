@@ -3,14 +3,25 @@ import shutil
 from html import escape
 from urllib.parse import quote
 
-import panels
-from kit import COMPANY, LIVE, ROOT, THEMES, render
+from drawing import banners, buttons, charts, sections
+from drawing.canvas import render
+from drawing.config import COMPANY, LIVE, ROOT, THEMES
+from drawing.layout import FOUNDED, LOGOS, TOTAL
 
 ASSETS = ROOT / "assets"
 REMOTE = f"https://raw.githubusercontent.com/{COMPANY['github']}/.github/main"
 SMALL = ["(max-width: 600px)", "(min-width: 768px) and (max-width: 1011px)"]
 DARK = "(prefers-color-scheme: dark)"
-ORDER = ["services", "clients", "projects", "process", "record", "pulse", "stack", "timeline"]
+SECTIONS = {
+    "services": sections.services,
+    "clients": sections.clients,
+    "projects": sections.projects,
+    "process": sections.process,
+    "record": charts.record,
+    "pulse": charts.pulse,
+    "stack": sections.stack,
+    "timeline": sections.timeline,
+}
 FILES = {}
 
 
@@ -43,14 +54,13 @@ def describe(name):
     listed = {
         "services": [f"{title}: {note}" for _, title, note in COMPANY["services"]],
         "clients": [
-            f"Logos of {len(panels.LOGOS)} clients, including Isuzu, Suzuki, Bio Farma, Paragon, Atlas Copco,"
+            f"Logos of {len(LOGOS)} clients, including Isuzu, Suzuki, Bio Farma, Paragon, Atlas Copco,"
             " BNI, and Telkomsigma."
         ],
         "projects": [f"{title}: {note}" for _, title, note, _ in COMPANY["projects"]],
         "process": [f"{index}. {title}: {note}" for index, (title, note) in enumerate(COMPANY["process"], 1)],
         "record": (
-            [f"{panels.TOTAL} projects."]
-            + [f"{label}: {count}." for label, count in COMPANY["sectors"].items()]
+            [f"{TOTAL} projects."] + [f"{label}: {count}." for label, count in COMPANY["sectors"].items()]
         ),
         "pulse": [
             f"{sum(LIVE['commits'].values()):,} commits in 12 months across {LIVE['repositories']}"
@@ -62,66 +72,77 @@ def describe(name):
     return " ".join(listed[name])
 
 
-def main():
-    mail = f"mailto:{COMPANY['email']}?subject={quote('Project inquiry')}"
-    top = draw("hero", panels.hero, f"{COMPANY['name']}. {COMPANY['slogan']}. {COMPANY['pitch']}")
+def draw_buttons(mail):
     links = [
         ("start", "mail", "Start a project", mail),
         ("portfolio", "folder", "Portfolio", LIVE["portfolio"]),
         ("profile", "document", "Company profile", LIVE["profile"]),
         ("website", "globe", "Website", COMPANY["website"]),
     ]
-    buttons = [
-        (draw(f"button-{key}", panels.button(symbol, label, key == "start"), label, resize=False), link)
+    return [
+        (draw(f"button-{key}", buttons.button(symbol, label, key == "start"), label, resize=False), link)
         for key, symbol, label, link in links
     ]
+
+
+def draw_social_icons(mail):
     networks = dict(COMPANY["social"])
     if COMPANY["whatsapp"]:
         networks["whatsapp"] = f"https://wa.me/{COMPANY['whatsapp']}"
     icons = [
-        (draw(f"social-{key}", panels.social(key), key.capitalize(), resize=False, themed=False), link)
+        (draw(f"social-{key}", buttons.social(key), key.capitalize(), resize=False, themed=False), link)
         for key, link in networks.items()
     ]
-    icons.append((draw("social-mail", panels.social("mail"), "Email", resize=False), mail))
-    sections = []
-    for name in ORDER:
-        title = COMPANY["headings"][name][0].format(projects=panels.TOTAL, founded=panels.FOUNDED)
-        sections.append((
-            draw(f"heading-{name}", panels.heading(name), title),
-            draw(name, getattr(panels, name), describe(name), themed=name != "clients"),
-        ))
-    end = draw(
-        "closing", panels.closing, f"{' '.join(COMPANY['closing'])}: {COMPANY['email']}. {COMPANY['address']}"
-    )
+    return [*icons, (draw("social-mail", buttons.social("mail"), "Email", resize=False), mail)]
 
-    digest = hashlib.sha256(
-        "".join(name + content for name, content in sorted(FILES.items())).encode()
-    ).hexdigest()[:8]
-    folder = f"assets/v-{digest}"
+
+def draw_sections():
+    drawn = []
+    for name, painter in SECTIONS.items():
+        title = COMPANY["headings"][name][0].format(projects=TOTAL, founded=FOUNDED)
+        heading = draw(f"heading-{name}", banners.heading(name), title)
+        drawn.append((heading, draw(name, painter, describe(name), themed=name != "clients")))
+    return drawn
+
+
+def save_images():
+    content = "".join(name + image for name, image in sorted(FILES.items()))
+    folder = f"assets/v-{hashlib.sha256(content.encode()).hexdigest()[:8]}"
     if ASSETS.exists():
         shutil.rmtree(ASSETS)
     (ROOT / folder).mkdir(parents=True)
-    for name, content in FILES.items():
-        (ROOT / folder / name).write_text(content)
+    for name, image in FILES.items():
+        (ROOT / folder / name).write_text(image)
+    return f"{REMOTE}/{folder}"
 
-    address = f"{REMOTE}/{folder}"
 
-    def row(items, height):
-        return (
-            '<p align="center">\n'
-            + "\n".join(
-                f'<a href="{escape(link)}">{picture(address, f"""height="{height}" """.strip())}</a>'
-                for picture, link in items
-            )
-            + "\n</p>"
-        )
+def link_row(items, address):
+    size = 'height="60"'
+    links = [f'<a href="{escape(link)}">{picture(address, size)}</a>' for picture, link in items]
+    return "\n".join(['<p align="center">', *links, "</p>"])
 
-    parts = [top(address), row(buttons, 60), f'<p align="center">{escape(COMPANY["summary"])}</p>']
-    for title, body in sections:
-        parts += [f"<h3>{title(address)}</h3>", body(address)]
-    parts += [f'<a href="{escape(mail)}">{end(address)}</a>', row(icons, 60)]
+
+def main():
+    mail = f"mailto:{COMPANY['email']}?subject={quote('Project inquiry')}"
+    hero = draw("hero", banners.hero, f"{COMPANY['name']}. {COMPANY['slogan']}. {COMPANY['pitch']}")
+    page_buttons = draw_buttons(mail)
+    social_icons = draw_social_icons(mail)
+    page_sections = draw_sections()
+    invitation = f"{' '.join(COMPANY['closing'])}: {COMPANY['email']}. {COMPANY['address']}"
+    closing = draw("closing", banners.closing, invitation)
+
+    address = save_images()
+    parts = [
+        hero(address),
+        link_row(page_buttons, address),
+        f'<p align="center">{escape(COMPANY["summary"])}</p>',
+    ]
+    for heading, body in page_sections:
+        parts += [f"<h3>{heading(address)}</h3>", body(address)]
+    parts += [f'<a href="{escape(mail)}">{closing(address)}</a>', link_row(social_icons, address)]
     for target in ("README.md", "profile/README.md"):
         (ROOT / target).write_text("\n\n".join(parts) + "\n")
 
 
-main()
+if __name__ == "__main__":
+    main()
