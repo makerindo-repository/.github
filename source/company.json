@@ -1,0 +1,67 @@
+{
+  "name": "Makerindo Prima Solusi",
+  "slogan": "Build solution without exception",
+  "pitch": "IT consultancy for hardware, software, and AI.",
+  "summary": "PT Makerindo Prima Solusi is an IT consultancy in Bandung, Indonesia. We build IoT systems, embedded devices, web and mobile apps, and AI for industry, agriculture, education, and government.",
+  "rotating": ["We connect factories.", "We warn before floods.", "We water farms on time.", "We map how a nation moves.", "We track boats at sea."],
+  "email": "cs@makerindo.co.id",
+  "whatsapp": "",
+  "website": "https://makerindo.co.id/",
+  "github": "makerindo-repository",
+  "address": "Pesona Ciganitri Blok A39, Bojongsoang, Bandung, Indonesia",
+  "social": {
+    "linkedin": "https://www.linkedin.com/company/makerindo-prima-solusi",
+    "instagram": "https://www.instagram.com/makerdotindo",
+    "youtube": "https://www.youtube.com/@makerindoprimasolusi"
+  },
+  "headings": {
+    "services": ["What we can do for you", "Bring us a problem, a prototype, or a full specification."],
+    "clients": ["Trusted by", "Manufacturers, universities, and public agencies work with us."],
+    "projects": ["Work that runs in the real world", "From a riverbank in Bekasi to national travel data."],
+    "record": ["{projects} projects, one cell each", "Every hexagon is a project we delivered."],
+    "process": ["How we work together", "Four steps from your problem to a running system."],
+    "pulse": ["Our engineering pulse", "Commits across our repositories, month by month."],
+    "stack": ["What we build with", "One team covers the device, the server, and the screen."],
+    "timeline": ["Our journey", "Building since {founded}."]
+  },
+  "services": [
+    ["consult", "IT consulting", "We study your problem with you and draft a practical solution."],
+    ["build", "Product development", "Custom devices, firmware, web, mobile, and desktop apps from one team."],
+    ["integrate", "System integration", "Your machines, sensors, and software, connected in one place."],
+    ["learn", "Learning partner", "Workshops, bootcamps, internships, and IoT kits for schools and campuses."]
+  ],
+  "process": [
+    ["Consult", "Tell us what you need to measure, automate, or build."],
+    ["Draft", "We turn it into a solution draft you can review."],
+    ["Build", "Hardware and software take shape side by side."],
+    ["Integrate", "The system goes live in your daily operations."]
+  ],
+  "countries": ["Indonesia", "Vietnam", "South Korea"],
+  "sectors": {"Industry": 47, "Agriculture": 16, "Education": 12, "Military and police": 11, "Government": 11, "Small business": 4, "Environment": 3, "Smart city": 2},
+  "projects": [
+    ["mobility", "National mobility data", "Movement analytics for the 2026 Eid travel season, from three mobile operators.", "Laravel, Tailwind CSS, Leaflet"],
+    ["geofence", "SESPIMMA", "Geofenced attendance and student assessment for police education.", "Go, Next.js, Flutter, PostgreSQL"],
+    ["irrigation", "Bitanic", "Precision irrigation, fertilization, and soil testing, controlled on site or by phone.", "ESP32, LoRa, Laravel, Flutter"],
+    ["flood", "MakeSens EWS", "River sensors that warn residents before the flood arrives.", "ESP32, Raspberry Pi, Laravel"],
+    ["voyage", "Maritime E-Logbook", "Catch reports and vessel permits, from the boat to the harbor office.", "Flutter, TypeScript, ESP32"],
+    ["vitals", "Smart Halter", "Heart rate, temperature, and movement of horses, live over LoRa.", "C++, LoRa, BLE, Flutter"]
+  ],
+  "timeline": {
+    "2019": "Founded in Bandung. First factory systems go live.",
+    "2020": "Monitoring for Bio Farma. GIS for Bekasi Regency.",
+    "2021": "Top\u00a010 at Cultivhacktion, Dubai Expo. Traffic police app.",
+    "2022": "Bitanic launches. First place at JR Rovation.",
+    "2023": "Flood warnings for Bekasi. Top\u00a05 in the Fert Innovation Challenge.",
+    "2024": "Registered as a PT. OEE monitoring for Isuzu. Top\u00a020 in Startup4Industry.",
+    "2025": "Smart Halter V2 and bulldozer tracking for Great Giant Foods.",
+    "2026": "Eid mobility data for the Ministry of Transportation. Maritime E-Logbook."
+  },
+  "stack": {
+    "Devices": {"cplusplus": "C++", "espressif": "ESP32", "arduino": "Arduino", "platformio": "PlatformIO", "raspberrypi": "Raspberry Pi", "mqtt": "MQTT"},
+    "Backend": {"laravel": "Laravel", "nestjs": "NestJS", "go": "Go", "fastapi": "FastAPI", "nodedotjs": "Node.js", "docker": "Docker"},
+    "Apps": {"flutter": "Flutter", "react": "React", "nextdotjs": "Next.js", "typescript": "TypeScript", "vuedotjs": "Vue.js", "leaflet": "Leaflet"},
+    "Data and AI": {"postgresql": "PostgreSQL", "redis": "Redis", "mysql": "MySQL", "pytorch": "PyTorch", "tensorflow": "TensorFlow", "googlegemini": "Gemini"}
+  },
+  "colors": {"cplusplus": "#2f7fc1", "espressif": "#e7352c", "arduino": "#00979d", "platformio": "#f5822a", "raspberrypi": "#d6264f", "mqtt": "#a04fb8", "laravel": "#ff2d20", "nestjs": "#e0234e", "go": "#00add8", "fastapi": "#009688", "nodedotjs": "#5fa04e", "docker": "#2496ed", "flutter": "#1ba1e8", "react": "#22b8dc", "typescript": "#3178c6", "vuedotjs": "#42b883", "leaflet": "#4fae4a", "postgresql": "#4b7fc4", "redis": "#ff4438", "mysql": "#3f86a8", "pytorch": "#ee4c2c", "tensorflow": "#ff7a1a", "googlegemini": "#6d8cf0", "linkedin": "#0a66c2", "instagram": "#e1306c", "youtube": "#ff0033", "whatsapp": "#1fae58"},
+  "closing": ["Have a problem worth solving?", "Tell us what you need to measure, automate, or build.", "Email our team"]
+}

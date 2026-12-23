@@ -1,0 +1,33 @@
+{
+  "repositories": 175,
+  "languages": {
+    "C++": 46,
+    "Blade": 28,
+    "JavaScript": 24,
+    "Dart": 20,
+    "PHP": 14,
+    "TypeScript": 10,
+    "Vue": 9,
+    "Python": 8,
+    "HTML": 6,
+    "C": 2,
+    "C#": 2,
+    "CSS": 2
+  },
+  "commits": {
+    "2025-12": 338,
+    "2026-01": 359,
+    "2026-02": 709,
+    "2026-03": 614,
+    "2026-04": 402,
+    "2026-05": 305,
+    "2026-06": 700,
+    "2026-07": 1165,
+    "2026-08": 448,
+    "2026-09": 150,
+    "2026-10": 87,
+    "2026-11": 522
+  },
+  "portfolio": "https://makerindo.co.id/makerindo/documents/1778663757_PORTOFOLIO%20PROJECT_compressed.pdf",
+  "profile": "https://makerindo.co.id/makerindo/documents/1778663757_COMPRO%20MAKERINDO%20v3%20(1)_compressed.pdf"
+}
