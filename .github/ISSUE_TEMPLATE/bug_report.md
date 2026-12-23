@@ -1,26 +1,31 @@
 ---
-name: Bug Report
-about: Create a report to help us improve repository stability
-title: '[BUG] '
-labels: 'bug'
-assignees: ''
+name: Bug report
+about: Report something that does not work as expected
+title: "Bug: "
+labels: bug
+assignees: ""
 ---
 
-## 🐛 Bug Description
-A clear and concise description of the bug.
+## What happened
 
-## 🔁 Reproduction Steps
-1. Execute `...`
-2. Pass parameters `...`
-3. Observe error `...`
+Describe the problem in one or two sentences.
 
-## 🎯 Expected Behavior
-A clear description of what was expected to happen.
+## Steps to reproduce
 
-## 🖥️ Environment Information
-- **OS**: [e.g. Linux Debian 12 / macOS / Windows]
-- **Target Hardware / Board** (if IoT): [e.g. ESP32-WROOM-32 / STM32F4]
-- **Runtime / Framework**: [e.g. Go 1.23 / Next.js 15 / Flutter 3.x]
+1. Go to
+2. Select
+3. See the error
 
-## 📋 Additional Context
-Add any logs, screenshots, or stack traces here.
+## Expected result
+
+What should have happened instead?
+
+## Environment
+
+- Version or commit:
+- Operating system or browser:
+- Device or board, if hardware is involved:
+
+## Logs and screenshots
+
+Attach anything that helps. Remove passwords and personal data first.

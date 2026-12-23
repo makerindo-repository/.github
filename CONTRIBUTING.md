@@ -1,45 +1,56 @@
-# Contributing to Makerindo Prima Solusi Repositories
+# Contributing Guide
 
-Thank you for your interest in contributing to **Makerindo Prima Solusi** open-source and institutional projects. We hold our software, firmware, and cloud architectures to rigorous **ISO/IEC 12207:2017** software lifecycle standards.
+Thank you for helping us improve our work. This guide applies to every Makerindo Prima Solusi repository that does not have its own.
 
----
+## Before you start
 
-## 🛠️ Development Workflow
+- Search the existing issues to see whether someone has already raised the topic.
+- Open an issue before you begin a large change, so we can agree on the approach first.
+- Report vulnerabilities privately, as described in the [security policy](https://github.com/makerindo-repository/.github/blob/main/SECURITY.md).
 
-1. **Fork or Branch**:
-   - Create feature or bugfix branches following the convention:
-     - `feat/<feature-name>` for new capabilities.
-     - `fix/<issue-id>-<description>` for bug resolutions.
-     - `refactor/<module-name>` for architectural improvements.
-2. **Branch Protection**:
-   - Direct pushes to `main` are restricted. All changes must pass through Pull Requests.
+## Workflow
 
----
+1. Create a branch from the default branch.
+2. Make one focused change per branch.
+3. Test the change locally.
+4. Open a pull request and complete the template.
+5. Respond to the review, then wait for a maintainer to merge.
 
-## 📝 Commit Conventions & Cryptographic Signing
+Name branches after the type of change:
 
-- **Conventional Commits**: Format commit messages strictly following the [Conventional Commits v1.0.0](https://www.conventionalcommits.org/) specification:
-  - `feat(iot): add crc16 payload validation to lora gateway`
-  - `fix(cloud): prevent race condition in redis token store`
-  - `docs(profile): update architectural specifications`
-- **GPG Signing (Mandatory)**: All commits must be cryptographically signed with a valid GPG/SSH key to ensure provenance and prevent impersonation:
-  ```bash
-  git commit -S -m "type(scope): message"
-  ```
+| Branch | Purpose |
+|:--|:--|
+| `feat/<name>` | New functionality |
+| `fix/<name>` | Bug fix |
+| `refactor/<name>` | Code change that does not alter behavior |
+| `docs/<name>` | Documentation |
 
----
+## Commit messages
 
-## 🧪 Testing & Quality Verification
+We follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). Write the summary in the imperative mood and keep it short.
 
-Before submitting a Pull Request:
-- Ensure unit and regression tests pass locally.
-- Verify zero lint and static analysis warnings (`golangci-lint`, `eslint`, `flutter analyze`, or `flake8`).
-- Verify no secrets, credentials, or sensitive tokens are committed.
+```text
+feat(iot): validate the checksum of gateway payloads
+fix(auth): prevent a race condition in the token store
+docs(readme): correct the installation steps
+```
 
----
+Please [sign your commits](https://docs.github.com/en/authentication/managing-commit-signature-verification) so that others can verify the author.
 
-## 📬 Submitting a Pull Request
+## Code quality
 
-1. Fill out the provided [Pull Request Template](.github/PULL_REQUEST_TEMPLATE.md).
-2. Reference any related issue ticket (e.g., `Closes #42`).
-3. Maintainers will review your PR within 2 to 3 business days.
+- Follow the style and structure already used in the repository.
+- Choose clear names, and add a comment only when the code cannot explain itself.
+- Run the linter and the tests before you open a pull request.
+- Update the documentation when behavior changes.
+- Never commit passwords, API keys, client data, or `.env` files.
+
+## Organization profile
+
+The profile page is generated from data in the [`.github`](https://github.com/makerindo-repository/.github) repository. To change it, edit `source/company.json` and run `./update.sh`. The script requires Python 3, ImageMagick, and an authenticated GitHub CLI. Do not edit `README.md` or `assets/` by hand, because the script overwrites both.
+
+Client logos in that repository belong to their respective owners and are not covered by its MIT License.
+
+## Conduct
+
+Everyone who takes part is expected to follow our [Code of Conduct](https://github.com/makerindo-repository/.github/blob/main/CODE_OF_CONDUCT.md).

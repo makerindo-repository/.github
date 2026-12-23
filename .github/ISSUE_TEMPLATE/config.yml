@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/makerindo-repository/.github/blob/main/SECURITY.md
+    about: Report vulnerabilities privately. Do not open a public issue.
+  - name: Project inquiry
+    url: https://makerindo.co.id/
+    about: Talk to us about a new project or partnership.

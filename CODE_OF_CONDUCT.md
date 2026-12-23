@@ -1,39 +1,39 @@
-# Contributor Covenant Code of Conduct
+# Code of Conduct
 
-## Our Pledge
+## Our pledge
 
-We as members, contributors, and leaders pledge to make participation in our community and repositories a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation.
+We pledge to make participation in our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation.
 
 We pledge to act and interact in ways that contribute to an open, welcoming, diverse, inclusive, and healthy community.
 
-## Our Standards
+## Our standards
 
-Examples of behavior that contributes to a positive environment:
-* Demonstrating empathy and kindness toward other people
-* Being respectful of differing opinions, viewpoints, and experiences
-* Giving and gracefully accepting constructive feedback
-* Accepting responsibility and apologizing to those affected by our mistakes, and learning from the experience
-* Focusing on what is best not just for us as individuals, but for the overall community and project quality
+Behavior that contributes to a positive environment includes:
 
-Examples of unacceptable behavior:
-* The use of sexualized language or imagery, and sexual attention or advances of any kind
-* Trolling, insulting or derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or email address, without their explicit permission
-* Other conduct which could reasonably be considered inappropriate in a professional setting
+- Demonstrating empathy and kindness toward other people
+- Respecting differing opinions, viewpoints, and experiences
+- Giving constructive feedback and accepting it gracefully
+- Taking responsibility for our mistakes, apologizing to those affected, and learning from the experience
+- Focusing on what is best for the whole community, not only for ourselves
 
-## Enforcement Responsibilities
+Unacceptable behavior includes:
 
-Community leaders and maintainers are responsible for clarifying and enforcing our standards of acceptable behavior and will take appropriate and fair corrective action in response to any behavior that they deem inappropriate, threatening, offensive, or harmful.
+- Sexualized language or imagery, and sexual attention or advances of any kind
+- Trolling, insulting or derogatory comments, and personal or political attacks
+- Public or private harassment
+- Publishing private information about others, such as a home or email address, without their explicit permission
+- Any other conduct that would be inappropriate in a professional setting
 
 ## Scope
 
-This Code of Conduct applies within all community spaces, including repositories, issue trackers, pull requests, and official communication channels managed under `@makerindo-repository`.
+This Code of Conduct applies in all Makerindo Prima Solusi repositories, issues, pull requests, and official communication channels. It also applies when someone represents the company in public.
 
-## Enforcement & Reporting
+## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the Makerindo engineering leadership at:
+Report unacceptable behavior to [cs@makerindo.co.id](mailto:cs@makerindo.co.id?subject=Code%20of%20Conduct%20report). We review every report promptly and fairly, and we protect the privacy and safety of the person who reports it.
 
-📩 **Contact**: [cs@makerindo.co.id](mailto:cs@makerindo.co.id)
+Maintainers may edit or remove contributions that violate this Code of Conduct. Depending on the severity, they may issue a warning, restrict access temporarily, or ban a person permanently.
 
-All complaints will be reviewed and investigated promptly and fairly. All maintainers are obligated to respect the privacy and security of the reporter of any incident.
+## Attribution
+
+This Code of Conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org/), [version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct.html), which is available under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.

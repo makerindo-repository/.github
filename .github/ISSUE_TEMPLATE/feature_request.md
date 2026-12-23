@@ -1,19 +1,23 @@
 ---
-name: Feature Request
-about: Suggest an idea or architectural enhancement
-title: '[FEAT] '
-labels: 'enhancement'
-assignees: ''
+name: Feature request
+about: Suggest a new feature or an improvement
+title: "Feature: "
+labels: enhancement
+assignees: ""
 ---
 
-## 💡 Feature Summary
-A clear and concise description of the proposed feature or improvement.
+## Problem
 
-## 🎯 Problem Statement / Use Case
-What problem does this feature solve? Who will benefit from it?
+What is difficult or impossible today, and who is affected?
 
-## 📐 Proposed Architectural Solution
-Describe how this could be implemented, including any affected packages or modules.
+## Proposed solution
 
-## 🔄 Alternative Considerations
-Describe any alternative solutions or workarounds you have considered.
+Describe what you would like to be able to do.
+
+## Alternatives
+
+Which other options or workarounds have you considered?
+
+## Additional context
+
+Add sketches, examples, or links that support the request.

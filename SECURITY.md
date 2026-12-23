@@ -1,43 +1,35 @@
-# Security Policy // Makerindo Prima Solusi
+# Security Policy
 
-**Makerindo Prima Solusi** commits to maintaining the highest security, integrity, and confidentiality standards across all our hardware, firmware, and software platforms in compliance with **ISO/IEC 27001:2022**.
+We take security reports about our software, firmware, and services seriously. This policy explains how to reach us and what to include.
 
----
+## Supported versions
 
-## 1. Scope & Supported Platforms
+We provide security fixes for the latest version on the default branch of each active repository. Archived repositories are no longer maintained.
 
-We actively support and remediate security vulnerabilities across all production releases and active repositories under the `@makerindo-repository` organization.
+## Reporting a vulnerability
 
-| Asset Type | Supported Architecture | Status |
-|---|---|---|
-| **Industrial IoT Firmware** | ESP32 (ESP-IDF), STM32, LoRaWAN Telemetry, Modbus | Supported |
-| **Enterprise Cloud & Backend** | Go (Gin, Fiber), Python (FastAPI), Node.js, Rust | Supported |
-| **Enterprise Web Portals** | Next.js 16, React 19, TypeScript | Supported |
-| **Mobile Applications** | Flutter (Clean Architecture, BLoC Pattern) | Supported |
+Please do not open a public issue, pull request, or discussion about a vulnerability.
 
----
+Email [cs@makerindo.co.id](mailto:cs@makerindo.co.id?subject=Security%20report) with the subject "Security report" and include:
 
-## 2. Reporting a Vulnerability
+- The affected repository, URL, or device and its firmware version
+- The steps to reproduce the problem, or a proof of concept
+- The impact you expect if someone exploits it
+- Your contact details, if you would like us to follow up
 
-If you identify a vulnerability, potential data exposure, credential leak, or architectural flaw in any Makerindo service:
+## What happens next
 
-1. **Do NOT open a public GitHub issue** or share details publicly.
-2. Email your detailed report confidentially to:
-   - **Official Security Desk**: [cs@makerindo.co.id](mailto:cs@makerindo.co.id)
-   - **Alternative Escalation**: [makerdotindo@gmail.com](mailto:makerdotindo@gmail.com)
-3. Include in your report:
-   - Target repository, URL, or hardware firmware version.
-   - Step-by-step reproduction instructions or Proof-of-Concept (PoC).
-   - Potential impact and severity assessment adhering to CVSS v3.1.
+1. We confirm that we received your report.
+2. We reproduce the problem and assess its severity.
+3. We prepare a fix and tell you when it is available.
+4. We credit you for the discovery if you wish.
 
----
+Please give us a reasonable amount of time to release a fix before you share any details publicly.
 
-## 3. SLA & Response Timeline
+## Good-faith research
 
-Our security engineering squad adheres to the following response timeline:
+We will not take action against researchers who follow this policy and act in good faith. While testing, please:
 
-- **Initial Acknowledgment**: Within 24 hours of receipt.
-- **Triage & Risk Validation**: Within 3 business days.
-- **Remediation & Patch Deployment**: Within 7 to 14 business days depending on severity.
-
-We strictly operate under **Safe Harbor** principles for ethical security researchers acting in good faith.
+- Use only accounts, devices, and data that belong to you
+- Stop and contact us if you come across personal or client data
+- Avoid any test that could interrupt a live system or damage equipment

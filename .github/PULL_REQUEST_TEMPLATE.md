@@ -1,19 +1,30 @@
-## 📋 Pull Request Summary
-Provide a brief overview of changes introduced in this PR.
+## Summary
 
-## 🎯 Related Issues
-Fixes # / Closes #
+What does this pull request change, and why?
 
-## 🔬 Type of Change
-- [ ] 🐛 Bug fix (non-breaking change which fixes an issue)
-- [ ] ✨ New feature (non-breaking change which adds functionality)
-- [ ] ⚡ Performance optimization
-- [ ] ♻️ Code refactoring
-- [ ] 📝 Documentation update
+## Related issue
 
-## ✅ Quality & ISO 12207 Checklist
-- [ ] My code follows the repository style guidelines.
-- [ ] I have performed a self-review of my code.
-- [ ] Commits are cryptographically signed with GPG (`git commit -S`).
-- [ ] Unit and integration tests pass locally.
-- [ ] Zero secrets or credentials committed.
+Closes:
+
+## Type of change
+
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Refactoring
+- [ ] Performance
+- [ ] Documentation
+
+## How it was tested
+
+Describe the tests you ran, including the device, browser, or environment.
+
+## Screenshots
+
+Add before and after images if the change is visible. Otherwise, remove this section.
+
+## Checklist
+
+- [ ] I reviewed my own changes.
+- [ ] The linter and tests pass locally.
+- [ ] I updated the documentation where behavior changed.
+- [ ] The changes contain no passwords, API keys, or client data.

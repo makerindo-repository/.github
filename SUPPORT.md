@@ -1,24 +1,24 @@
-# Technical Support // Makerindo Prima Solusi
+# Support
 
-Welcome to the technical support directory for repositories under **Makerindo Prima Solusi**.
+Choose the channel that fits your question.
 
----
+| You want to | Go to |
+|:--|:--|
+| Discuss a project or request a quotation | [cs@makerindo.co.id](mailto:cs@makerindo.co.id?subject=Project%20inquiry) |
+| Get help with a system we built for you | [cs@makerindo.co.id](mailto:cs@makerindo.co.id?subject=Support%20request) |
+| Report a bug or suggest a feature | The **Issues** tab of the relevant repository |
+| Report a security vulnerability | [Security policy](https://github.com/makerindo-repository/.github/blob/main/SECURITY.md) |
+| Learn more about the company | [makerindo.co.id](https://makerindo.co.id/) |
 
-## 💬 Commercial & Institutional Support
+## Before you write to us
 
-For commercial software licensing, dedicated engineering SLAs, custom IoT prototyping, or private cloud deployments:
+A complete first message helps us answer sooner. Please include:
 
-- 🌐 **Corporate Website**: [makerindo.co.id](https://makerindo.co.id/)
-- 📩 **Client Inquiries**: [cs@makerindo.co.id](mailto:cs@makerindo.co.id)
-- 📱 **WhatsApp Hotline**: [+62 815-4686-5286](https://wa.me/6281546865286)
-- 🏢 **Office**: Komplek Pesona Ciganitri Blok A39, Bojongsoang, Kab. Bandung, Jawa Barat 40287, Indonesia
+- The name of the product, project, or repository
+- What you expected and what happened instead
+- The version, device, or browser you are using
+- Screenshots or logs, with passwords and personal data removed
 
----
+## Office
 
-## 🐛 Bug Reports & Open Source Questions
-
-For open-source projects hosted under `@makerindo-repository`:
-
-1. **Existing Documentation**: Check the respective repository's `README.md` and documentation folder.
-2. **Issue Tracker**: Open an issue using the [Bug Report](.github/ISSUE_TEMPLATE/bug_report.md) template if you encounter unexpected behavior.
-3. **Security Inquiries**: Do NOT report security vulnerabilities via public issues. Refer to [SECURITY.md](SECURITY.md).
+PT Makerindo Prima Solusi, Komplek Pesona Ciganitri Blok A39, Cipagalo, Bojongsoang, Kabupaten Bandung, Jawa Barat 40287, Indonesia
