@@ -12,8 +12,36 @@ LIVE = json.loads((SOURCE / "live.json").read_text())
 FONT = base64.b64encode((SOURCE / "font.woff2").read_bytes()).decode()
 GREEN, AMBER, CORAL, VIOLET = "#2fbf8f", "#ffb547", "#ff6b5e", "#8b5cf6"
 THEMES = {
-    "light": dict(ink="#12293a", muted="#4f6676", title="#0f4a70", blue="#2087ca", deep="#114e78", sky="#8fd3f8", panel="#eaf5fc", panel2="#d5ebf9", card="#f3f9fd", line="#c9deeb", top="#ffffff", left="#b9dbef", right="#9cc9e4"),
-    "dark": dict(ink="#e6eff6", muted="#9db2c1", title="#a5dafa", blue="#2f9be2", deep="#1b6ba3", sky="#6fc3f3", panel="#0b2236", panel2="#0f3350", card="#10202e", line="#27435a", top="#1d4a6b", left="#12344e", right="#0c273c"),
+    "light": dict(
+        ink="#12293a",
+        muted="#4f6676",
+        title="#0f4a70",
+        blue="#2087ca",
+        deep="#114e78",
+        sky="#8fd3f8",
+        panel="#eaf5fc",
+        panel2="#d5ebf9",
+        card="#f3f9fd",
+        line="#c9deeb",
+        top="#ffffff",
+        left="#b9dbef",
+        right="#9cc9e4",
+    ),
+    "dark": dict(
+        ink="#e6eff6",
+        muted="#9db2c1",
+        title="#a5dafa",
+        blue="#2f9be2",
+        deep="#1b6ba3",
+        sky="#6fc3f3",
+        panel="#0b2236",
+        panel2="#0f3350",
+        card="#10202e",
+        line="#27435a",
+        top="#1d4a6b",
+        left="#12344e",
+        right="#0c273c",
+    ),
 }
 MOTION = """
 .run{stroke-dasharray:6 110;animation:run 4s linear infinite}@keyframes run{from{stroke-dashoffset:8}to{stroke-dashoffset:-102}}
@@ -34,12 +62,17 @@ MOTION = """
 
 
 def text(x, y, content, size, color, weight=400, anchor="start"):
-    return f'<text x="{x:g}" y="{y:g}" font-size="{size}" font-weight="{weight}" fill="{color}" text-anchor="{anchor}">{escape(content)}</text>'
+    return (
+        f'<text x="{x:g}" y="{y:g}" font-size="{size}" font-weight="{weight}" fill="{color}"'
+        f' text-anchor="{anchor}">{escape(content)}</text>'
+    )
 
 
 def text_width(content, size):
     narrow, wide = "iIjltf.,:;'|!()[] r", "mwMW@%"
-    return size * sum(0.31 if c in narrow else 0.86 if c in wide else 0.68 if c.isupper() else 0.57 for c in content)
+    return size * sum(
+        0.31 if c in narrow else 0.86 if c in wide else 0.68 if c.isupper() else 0.57 for c in content
+    )
 
 
 def fill_lines(content, size, width):
@@ -65,7 +98,10 @@ def wrap(content, size, width):
 
 
 def paragraph(x, y, content, size, color, width, weight=400, anchor="start", leading=1.36):
-    return "".join(text(x, y + row * size * leading, line, size, color, weight, anchor) for row, line in enumerate(wrap(content, size, width)))
+    return "".join(
+        text(x, y + row * size * leading, line, size, color, weight, anchor)
+        for row, line in enumerate(wrap(content, size, width))
+    )
 
 
 def group(content, x=0, y=0, scale=1, motion="", delay=0):
@@ -74,7 +110,11 @@ def group(content, x=0, y=0, scale=1, motion="", delay=0):
 
 
 def path(d, fill="none", stroke="none", width=0, extra=""):
-    outline = f' stroke="{stroke}" stroke-width="{width:g}" stroke-linecap="round" stroke-linejoin="round"' if width else ""
+    outline = (
+        f' stroke="{stroke}" stroke-width="{width:g}" stroke-linecap="round" stroke-linejoin="round"'
+        if width
+        else ""
+    )
     return f'<path d="{d}" fill="{fill}"{outline}{extra}/>'
 
 
@@ -87,7 +127,15 @@ def box(x, y, width, height, fill, radius=0):
 
 
 def signal(d, color, width, delay=0, seconds=4):
-    return path(d, stroke=color, width=width, extra=f' class="run" pathLength="100" style="animation-delay:{delay:g}s;animation-duration:{seconds:g}s"')
+    return path(
+        d,
+        stroke=color,
+        width=width,
+        extra=(
+            ' class="run" pathLength="100"'
+            f' style="animation-delay:{delay:g}s;animation-duration:{seconds:g}s"'
+        ),
+    )
 
 
 def polygon(points):
@@ -95,11 +143,17 @@ def polygon(points):
 
 
 def hexagon(radius, squash=1, turn=30):
-    return [(radius * math.cos(math.radians(turn + 60 * i)), radius * squash * math.sin(math.radians(turn + 60 * i))) for i in range(6)]
+    return [
+        (
+            radius * math.cos(math.radians(turn + 60 * i)),
+            radius * squash * math.sin(math.radians(turn + 60 * i)),
+        )
+        for i in range(6)
+    ]
 
 
 def waves(width, height, crest=5):
-    d = f"M-40 0" + "".join(f"q10 {-crest} 20 0t20 0" for _ in range(int(width // 40) + 3))
+    d = "M-40 0" + "".join(f"q10 {-crest} 20 0t20 0" for _ in range(int(width // 40) + 3))
     return d + f"V{height}H-40Z"
 
 
@@ -110,16 +164,32 @@ def icon(name, x, y, size, color):
 
 def logo(theme, x, y, scale):
     nodes = [(0, -154), (131, -78), (131, 77), (0, 153), (-131, 77), (-131, -78)]
-    body = path(polygon(nodes), stroke=theme["deep"], width=9) + "".join(circle(a, b, 17, theme["blue"]) for a, b in nodes)
-    body += path("M0-122L102-63V8H-102V-63Z", theme["deep"]) + path("M-102 8H102V61L0 121L-102 61Z", theme["blue"])
-    body += path("M-102 8H-62Q-52 8-47-3L-28-45Q-21-57-19-43L-16 43Q-13 57-7 43L36-45Q43-57 45-43L49-3Q50 8 62 8H102", stroke="#fff", width=15)
+    body = path(polygon(nodes), stroke=theme["deep"], width=9) + "".join(
+        circle(a, b, 17, theme["blue"]) for a, b in nodes
+    )
+    body += path("M0-122L102-63V8H-102V-63Z", theme["deep"]) + path(
+        "M-102 8H102V61L0 121L-102 61Z", theme["blue"]
+    )
+    body += path(
+        "M-102 8H-62Q-52 8-47-3L-28-45Q-21-57-19-43L-16 43Q-13 57-7 43L36-45Q43-57 45-43L49-3Q50 8 62 8H102",
+        stroke="#fff",
+        width=15,
+    )
     return group(body, x, y, scale)
 
 
 def render(width, height, body, label):
-    style = f'@font-face{{font-family:M;src:url(data:font/woff2;base64,{FONT}) format("woff2");font-weight:200 800}}text{{font-family:M,system-ui,sans-serif}}'
-    used = "".join(line for line in MOTION.strip().splitlines(True) if line[0] == "@" or f'class="{line[1:line.index("{")]}"' in body)
+    style = (
+        f'@font-face{{font-family:M;src:url(data:font/woff2;base64,{FONT}) format("woff2");font-weight:200'
+        " 800}text{font-family:M,system-ui,sans-serif}"
+    )
+    used = "".join(
+        line
+        for line in MOTION.strip().splitlines(True)
+        if line[0] == "@" or f'class="{line[1 : line.index("{")]}"' in body
+    )
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{escape(label)}">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}"'
+        f' height="{height}" role="img" aria-label="{escape(label)}">'
         f"<title>{escape(label)}</title><style>{style}{used}</style>{body}</svg>"
     )

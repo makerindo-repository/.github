@@ -26,8 +26,17 @@ def safe_url(address):
 
 
 def graphql(query):
-    token = os.environ.get("GITHUB_TOKEN") or subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
-    result = json.loads(download("https://api.github.com/graphql", json.dumps({"query": query}).encode(), {"Authorization": f"bearer {token}"}))
+    token = (
+        os.environ.get("GITHUB_TOKEN")
+        or subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
+    )
+    result = json.loads(
+        download(
+            "https://api.github.com/graphql",
+            json.dumps({"query": query}).encode(),
+            {"Authorization": f"bearer {token}"},
+        )
+    )
     if "errors" in result:
         raise RuntimeError(result["errors"][0]["message"])
     return result["data"]
@@ -37,7 +46,10 @@ def repositories():
     found, cursor = [], ""
     while True:
         after = f', after: "{cursor}"' if cursor else ""
-        page = graphql(f'{{organization(login:"{COMPANY["github"]}"){{repositories(first:100{after}){{pageInfo{{hasNextPage endCursor}}nodes{{name primaryLanguage{{name}}}}}}}}}}')["organization"]["repositories"]
+        page = graphql(
+            f'{{organization(login:"{COMPANY["github"]}"){{repositories(first:100{after}){{pageInfo{{hasNextPage'
+            " endCursor}nodes{name primaryLanguage{name}}}}}"
+        )["organization"]["repositories"]
         found += page["nodes"]
         if not page["pageInfo"]["hasNextPage"]:
             return found
@@ -53,15 +65,22 @@ def recent_months(today):
 
 
 def monthly_commits(names, months):
-    ranges = " ".join(f'm{i}:history(since:"{start}-01T00:00:00Z",until:"{end}-01T00:00:00Z"){{totalCount}}' for i, (start, end) in enumerate(zip(months, months[1:])))
+    ranges = " ".join(
+        f'm{i}:history(since:"{start}-01T00:00:00Z",until:"{end}-01T00:00:00Z"){{totalCount}}'
+        for i, (start, end) in enumerate(zip(months, months[1:]))
+    )
     totals = [0] * (len(months) - 1)
 
     def ask(batch):
-        fields = " ".join(f'r{i}:repository(owner:"{COMPANY["github"]}",name:"{name}"){{defaultBranchRef{{target{{...on Commit{{{ranges}}}}}}}}}' for i, name in enumerate(batch))
+        fields = " ".join(
+            f'r{i}:repository(owner:"{COMPANY["github"]}",name:"{name}"){{defaultBranchRef{{target{{...on'
+            f" Commit{{{ranges}}}}}}}}}"
+            for i, name in enumerate(batch)
+        )
         return graphql(f"{{{fields}}}")
 
     with ThreadPoolExecutor(5) as pool:
-        for answer in pool.map(ask, [names[i:i + 20] for i in range(0, len(names), 20)]):
+        for answer in pool.map(ask, [names[i : i + 20] for i in range(0, len(names), 20)]):
             for repository in answer.values():
                 if repository["defaultBranchRef"]:
                     for index in range(len(totals)):
@@ -76,13 +95,32 @@ def save_logos(page):
     folder = SOURCE / "clients"
     folder.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as temporary:
+
         def convert(item):
             index, link = item
             original = Path(temporary) / f"{index:03d}"
             original.write_bytes(download(safe_url(link)))
             result = Path(temporary) / f"{index:03d}.webp"
-            subprocess.run(["magick", str(original), "-resize", "300x102", "-background", "none", "-gravity", "center", "-extent", "300x102", "-quality", "82", str(result)], check=True)
+            subprocess.run(
+                [
+                    "magick",
+                    str(original),
+                    "-resize",
+                    "300x102",
+                    "-background",
+                    "none",
+                    "-gravity",
+                    "center",
+                    "-extent",
+                    "300x102",
+                    "-quality",
+                    "82",
+                    str(result),
+                ],
+                check=True,
+            )
             return result.name, result.read_bytes()
+
         with ThreadPoolExecutor(8) as pool:
             logos = list(pool.map(convert, enumerate(links, 1)))
     for old in folder.glob("*.webp"):
@@ -92,7 +130,11 @@ def save_logos(page):
 
 
 def save_icons():
-    wanted = {name for tools in COMPANY["stack"].values() for name in tools} | set(COMPANY["social"]) | {"whatsapp"}
+    wanted = (
+        {name for tools in COMPANY["stack"].values() for name in tools}
+        | set(COMPANY["social"])
+        | {"whatsapp"}
+    )
     for name in wanted:
         target = SOURCE / "icons" / f"{name}.svg"
         if not target.exists():
